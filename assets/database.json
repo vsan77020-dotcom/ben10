@@ -1,0 +1,89 @@
+{
+  "aliens": [
+    {
+      "id": "heatblast",
+      "name": "Heatblast",
+      "series": "Classic",
+      "species": "Pyronite",
+      "planet": "Pyros",
+      "powers": ["Pyrokinesis", "Fire Absorption", "Heat Generation", "Flight (via fire board)"],
+      "weaknesses": ["Water", "Fire Extinguishers", "Low Temperatures"],
+      "stats": {
+        "strength": 4,
+        "speed": 5,
+        "intelligence": 6,
+        "durability": 5,
+        "energy": 9
+      },
+      "description": "A magma-based lifeform that can generate and control intense heat and fire."
+    },
+    {
+      "id": "fourarms",
+      "name": "Four Arms",
+      "series": "Classic",
+      "species": "Tetramand",
+      "planet": "Khoros",
+      "powers": ["Superhuman Strength", "Enhanced Durability", "Enhanced Agility", "Sonic Clap"],
+      "weaknesses": ["Small Spaces", "Lack of Agility compared to smaller foes"],
+      "stats": {
+        "strength": 10,
+        "speed": 3,
+        "intelligence": 4,
+        "durability": 9,
+        "energy": 2
+      },
+      "description": "A powerful four-armed warrior with immense physical strength."
+    },
+    {
+      "id": "xlr8",
+      "name": "XLR8",
+      "series": "Classic",
+      "species": "Kineceleran",
+      "planet": "Kinet",
+      "powers": ["Superhuman Speed", "Enhanced Reflexes", "Enhanced Recovery", "Wall/Water Running"],
+      "weaknesses": ["Ice/Slippery Surfaces", "Magnets"],
+      "stats": {
+        "strength": 3,
+        "speed": 10,
+        "intelligence": 5,
+        "durability": 4,
+        "energy": 6
+      },
+      "description": "The fastest alien in the original roster, capable of reaching speeds over 500 mph."
+    },
+    {
+      "id": "swampfire",
+      "name": "Swampfire",
+      "series": "Alien Force",
+      "species": "Methanosian",
+      "planet": "Methanos",
+      "powers": ["Pyrokinesis", "Chlorokinesis", "Regeneration", "Elasticity"],
+      "weaknesses": ["Extreme Cold", "Strong Smells"],
+      "stats": {
+        "strength": 7,
+        "speed": 5,
+        "intelligence": 6,
+        "durability": 8,
+        "energy": 8
+      },
+      "description": "A plant-like alien with the ability to control fire and plant life."
+    },
+    {
+      "id": "humungousaur",
+      "name": "Humungousaur",
+      "series": "Alien Force",
+      "species": "Vaxasaurian",
+      "planet": "Terradino",
+      "powers": ["Superhuman Strength", "Size Alteration", "Enhanced Durability"],
+      "weaknesses": ["Electricity", "Speed"],
+      "stats": {
+        "strength": 9,
+        "speed": 3,
+        "intelligence": 4,
+        "durability": 9,
+        "energy": 3
+      },
+      "description": "A massive dinosaur-like alien that can grow even larger to increase its strength."
+    }
+  ]
+}

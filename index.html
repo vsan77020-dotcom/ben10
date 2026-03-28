@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMNITRIX | Ben 10 Interface</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- MediaPipe Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Global Particle Canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Stage 1: Intro Screen -->
+    <div id="intro-screen" class="stage">
+        <div class="intro-bg"></div>
+        <div class="intro-overlay"></div>
+        
+        <div class="intro-actions">
+            <button id="start-btn" class="futuristic-btn">ACCESS OMNITRIX</button>
+            <button id="ar-scan-btn" class="futuristic-btn">OMNITRIX WATCH</button>
+        </div>
+    </div>
+
+    <!-- Stage 2: Plumber Security Login -->
+    <div id="login-screen" class="stage hidden">
+        <div class="terminal-bg">
+            <div class="grid-layer"></div>
+        </div>
+        
+        <div class="plumber-login-card">
+            <div class="card-header">
+                <h1>OMNITRIX ACCESS</h1>
+                <p class="subtitle">PLUMBER SECURITY PROTOCOL</p>
+            </div>
+            
+            <div class="login-form">
+                <div class="input-group">
+                    <label>PLUMBER ID</label>
+                    <input type="text" id="plumber-id" placeholder="ENTER ID" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label>BIOMETRIC KEY</label>
+                    <input type="password" id="biometric-key" placeholder="••••" autocomplete="off">
+                </div>
+                
+                
+                <button id="login-btn" class="futuristic-btn">ACTIVATE OMNITRIX</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stage 3: Omnitrix Interface -->
+    <div id="interface-screen" class="stage hidden">
+        <div class="bg-effects">
+            <div class="bg-grid"></div>
+        </div>
+        
+        <div class="dial-wrapper">
+            <!-- Circular Alien Selection Wheel (ROTATES) -->
+            <div id="alien-wheel" class="alien-wheel">
+                <!-- Icons injected by script.js -->
+            </div>
+            
+            <!-- Central Omnitrix (STATIONARY) -->
+            <div id="omnitrix-dial" class="omnitrix-dial">
+                <img src="images/omnitrix.png" alt="Omnitrix" class="dial-img">
+                <div class="selection-marker"></div>
+                
+                <!-- Invisible Clickable Areas for Dial Buttons -->
+                <div id="dial-btn-left" class="dial-btn dial-btn-left"></div>
+                <div id="dial-btn-right" class="dial-btn dial-btn-right"></div>
+            </div>
+        </div>
+        
+        <div class="interface-ui">
+            <h1 id="selected-alien-name" class="alien-name-ui">SELECT DNA</h1>
+        </div>
+    </div>
+
+    <!-- Stage 3: Transformation -->
+    <div id="transform-stage" class="stage hidden">
+        <!-- Cinematic Video Overlay -->
+        <div id="video-overlay" class="fullscreen-overlay">
+            <video id="transform-video" preload="auto">
+                <source src="video/transform.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <!-- Resulting Alien Screen -->
+        <div id="alien-result" class="fullscreen-overlay hidden">
+            <div class="alien-display-area">
+                <img id="result-img" src="" alt="Transformed Alien">
+                <div class="hologram-scan"></div>
+            </div>
+            
+            <div class="holographic-info-panel">
+                <div class="panel-header">
+                    <h2 id="info-name">ALIEN NAME</h2>
+                    <div class="status-tag">DNA SECURED</div>
+                </div>
+                <div class="panel-details">
+                    <div class="detail-row"><span>SPECIES:</span> <span id="info-species">---</span></div>
+                    <div class="detail-row"><span>PLANET:</span> <span id="info-planet">---</span></div>
+                    <div class="powers-section">
+                        <span>CORE POWERS:</span>
+                        <ul id="info-powers"></ul>
+                    </div>
+                </div>
+                <div class="panel-footer">CLICK ANYWHERE TO RECALIBRATE</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stage 4: Battle Game -->
+    <div id="game-stage" class="stage hidden">
+        <div id="game-container">
+            <!-- Cinematic Background Effects -->
+            <div class="space-bg"></div>
+            <div class="green-particles"></div>
+
+            <!-- Top HUD: Health and Stats -->
+            <div class="hud">
+                <div class="player-stats">
+                    <div class="character-name" id="player-name">Select Alien</div>
+                    <div class="health-bar-container player-health-bg">
+                        <div class="health-bar player-health" id="player-health"></div>
+                    </div>
+                </div>
+                
+                <div class="vs-badge">VS</div>
+
+                <div class="enemy-stats">
+                    <div class="character-name enemy-name">Vilgax</div>
+                    <div class="health-bar-container enemy-health-bg">
+                        <div class="health-bar enemy-health" id="enemy-health"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Battle Arena -->
+            <div class="battle-arena" id="arena">
+                <div class="character-container player-container">
+                    <img src="" alt="Player Alien" id="player-sprite" class="sprite hidden">
+                    <div id="player-damage-container"></div>
+                </div>
+                
+                <div class="character-container enemy-container">
+                    <img src="images/vilgax_nobg.png" alt="Vilgax" id="enemy-sprite" class="sprite">
+                    <div id="enemy-damage-container"></div>
+                </div>
+            </div>
+
+            <!-- Particle Effects Layer -->
+            <div class="effects-layer" id="effects-layer"></div>
+
+            <!-- Controls and Omnitrix UI -->
+            <div class="control-panel">
+                <div class="action-buttons">
+                    <button class="btn attack-btn" id="btn-attack" disabled>ATTACK</button>
+                    <button class="btn special-btn" id="btn-special" disabled>SPECIAL</button>
+                </div>
+                
+                <div class="ultimate-container">
+                    <div class="ultimate-bar" id="ultimate-bar"></div>
+                    <span class="ultimate-text">ULTIMATE METER</span>
+                </div>
+            </div>
+
+            <!-- Overlay Screens -->
+            <div class="overlay hidden" id="overlay-screen">
+                <h1 id="overlay-title">VICTORY</h1>
+                <p id="overlay-desc">Vilgax has been defeated!</p>
+                <button class="btn restart-btn" id="btn-restart">RETURN</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Settings -->
+    <audio id="click-sound" src="sounds/click.mp3" preload="auto"></audio>
+    <audio id="dial-button-sound" src="sounds/button.mp3.mpeg" preload="auto"></audio>
+    <audio id="bg-theme" src="sounds/theme.mp3" loop preload="auto"></audio>
+    <audio id="omnitrix-sound" src="sounds/omnitrix.mp3" preload="auto"></audio>
+
+    <!-- AR Wrist Watch UI -->
+    <div id="ar-view" class="ar-view hidden">
+        <video id="ar-video" autoplay playsinline></video>
+        <canvas id="ar-canvas"></canvas>
+        <div class="ar-overlay-ui">
+            <div class="ar-target-scan"></div>
+            <div class="ar-scan-line"></div>
+            <p id="ar-status-text" class="ar-status">SCANNING FOR WRIST...</p>
+            <button id="close-ar-btn" class="close-ar-btn">X</button>
+        </div>
+        <div id="ar-activated-text" class="ar-activated-text hidden">OMNITRIX ACTIVATED</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
